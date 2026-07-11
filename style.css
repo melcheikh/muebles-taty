@@ -1,0 +1,1385 @@
+/* ==========================================================================
+   CSS PRINCIPAL - MUEBLES TATY
+   Estilo: Warm Modern (Cálido, Natural, Premium)
+   ========================================================================== */
+
+/* Variables de Diseño (Tokens) */
+:root {
+    /* Paleta de Colores (HSL) */
+    --color-bg-base: hsl(30, 20%, 98%);       /* Arena/Crema claro */
+    --color-bg-card: hsl(0, 0%, 100%);        /* Blanco puro */
+    --color-text-main: hsl(24, 15%, 15%);     /* Carbón cálido */
+    --color-text-muted: hsl(24, 10%, 40%);    /* Gris cálido medio */
+    --color-text-light: hsl(24, 10%, 60%);    /* Gris cálido claro */
+    
+    --color-primary: #8C6A5C;                 /* Marrón terracota suave (cálido orgánico) */
+    --color-primary-hover: #735447;
+    --color-primary-light: hsl(17, 20%, 93%);
+    
+    --color-accent: #5F6F52;                  /* Verde Oliva natural */
+    --color-accent-hover: #4F5D43;
+    
+    --color-whatsapp: #25D366;                /* Color oficial WhatsApp */
+    --color-whatsapp-hover: #128C7E;
+    
+    --color-border: hsl(24, 15%, 90%);
+    
+    /* Tipografías */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    
+    /* Efectos & Bordes */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-sm: 0 4px 12px rgba(140, 106, 92, 0.05);
+    --shadow-md: 0 12px 32px rgba(140, 106, 92, 0.08);
+    --shadow-lg: 0 24px 48px rgba(140, 106, 92, 0.12);
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    
+    /* Ancho Contenedor */
+    --container-width: 1200px;
+    --header-height: 80px;
+}
+
+/* Reset y Estilos Generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-smooth);
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    outline: none;
+}
+
+hr.divider {
+    border: 0;
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 24px 0;
+}
+
+/* ==========================================================================
+   COMPONENTES DE BOTONES
+   ========================================================================== */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 16px 32px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 20px -6px var(--color-primary);
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px var(--color-primary);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: var(--color-text-main);
+    border: 2px solid var(--color-primary);
+    padding: 14px 30px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--radius-md);
+    transition: var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary-light);
+    transform: translateY(-2px);
+}
+
+.btn-primary-small {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 10px 20px;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+}
+
+.btn-primary-small:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   HEADER / NAVEGACIÓN
+   ========================================================================== */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background-color: rgba(250, 248, 245, 0.85); /* Vidrio esmerilado */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(140, 106, 92, 0.08);
+    z-index: 1000;
+    transition: var(--transition-smooth);
+}
+
+.main-header.scrolled {
+    height: 70px;
+    background-color: rgba(250, 248, 245, 0.95);
+    box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+    width: 90%;
+    max-width: var(--container-width);
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-primary);
+    transition: var(--transition-smooth);
+}
+
+.main-header.scrolled .header-logo {
+    width: 40px;
+    height: 40px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-text-main);
+    line-height: 1.2;
+}
+
+.brand-tagline {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+.nav-link {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    position: relative;
+    padding: 8px 0;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--color-primary);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-whatsapp-btn {
+    background-color: var(--color-whatsapp);
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+}
+
+.header-whatsapp-btn:hover {
+    background-color: var(--color-whatsapp-hover);
+    box-shadow: 0 6px 14px rgba(37, 211, 102, 0.3);
+}
+
+.mobile-menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    color: var(--color-text-main);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero-section {
+    min-height: 100vh;
+    padding-top: var(--header-height);
+    background: linear-gradient(135deg, rgba(245, 240, 235, 0.9) 0%, rgba(250, 248, 245, 0.95) 100%), 
+                url('./imagenes/WhatsApp\ Image\ 2026-06-29\ at\ 10.38.52\ \(3\).jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-content {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    z-index: 10;
+    padding: 60px 0;
+}
+
+.hero-tag {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--color-text-main);
+    max-width: 800px;
+}
+
+.hero-lead {
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    color: var(--color-text-muted);
+    max-width: 600px;
+}
+
+.hero-actions-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.hero-badges {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.badge-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.badge-item i {
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.badge-item span {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text-main);
+}
+
+/* ==========================================================================
+   CATÁLOGO SECTION
+   ========================================================================== */
+.catalog-section {
+    padding: 100px 0;
+    background-color: var(--color-bg-card);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 48px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.section-subtitle {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    color: var(--color-text-main);
+    line-height: 1.2;
+}
+
+.section-desc {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+}
+
+/* Filtros */
+.filters-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.category-filters {
+    display: flex;
+    background-color: var(--color-bg-base);
+    padding: 6px;
+    border-radius: 50px;
+    gap: 4px;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none; /* Firefox */
+}
+
+.category-filters::-webkit-scrollbar {
+    display: none; /* Safari & Chrome */
+}
+
+.filter-btn {
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    transition: var(--transition-smooth);
+}
+
+.filter-btn:hover {
+    color: var(--color-primary);
+}
+
+.filter-btn.active {
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Grid de Productos */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+    min-height: 300px;
+}
+
+.loading-spinner {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    font-family: var(--font-heading);
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    padding: 80px 0;
+}
+
+.loading-spinner i {
+    font-size: 2rem;
+    color: var(--color-primary);
+}
+
+/* Tarjeta de Producto */
+.product-card {
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-smooth);
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary-light);
+}
+
+.product-card-img-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: #f0f0f0;
+}
+
+.product-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.product-card:hover .product-card-img {
+    transform: scale(1.06);
+}
+
+.product-card-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 5;
+}
+
+.card-badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: white;
+}
+
+.card-badge.badge-new {
+    background-color: var(--color-accent);
+}
+
+.card-badge.badge-popular {
+    background-color: var(--color-primary);
+}
+
+.product-card-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-card-category {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.product-card-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--color-text-main);
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.product-card-excerpt {
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.5;
+}
+
+.product-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.product-card-price-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card-price-label {
+    font-size: 0.7rem;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+}
+
+.product-card-price {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-text-main);
+}
+
+.product-card-action-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+}
+
+.product-card:hover .product-card-action-btn {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* ==========================================================================
+   SHOWROOM / SOBRE NOSOTROS
+   ========================================================================== */
+.showroom-section {
+    padding: 100px 0;
+    background-color: var(--color-bg-base);
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.showroom-image-wrapper {
+    position: relative;
+}
+
+.showroom-img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    aspect-ratio: 4 / 3;
+    object-position: center;
+}
+
+.experience-card {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 160px;
+}
+
+.exp-number {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.exp-text {
+    font-size: 0.75rem;
+    text-align: center;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.showroom-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.showroom-features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 12px 0;
+}
+
+.feat-item {
+    display: flex;
+    gap: 16px;
+}
+
+.feat-item i {
+    font-size: 1.4rem;
+    color: var(--color-accent);
+    margin-top: 3px;
+}
+
+.feat-item h4 {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.feat-item p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.location-card {
+    display: flex;
+    gap: 16px;
+    background-color: var(--color-bg-card);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.map-marker-icon {
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    margin-top: 4px;
+}
+
+.loc-text strong {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.loc-text p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-bottom: 12px;
+}
+
+.map-link {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.map-link:hover {
+    color: var(--color-primary-hover);
+}
+
+.map-link i {
+    transition: var(--transition-smooth);
+}
+
+.map-link:hover i {
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   MODAL DE PERSONALIZACIÓN
+   ========================================================================== */
+.product-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.product-modal.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(24, 20, 18, 0.6);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background-color: var(--color-bg-card);
+    width: 92%;
+    max-width: 900px;
+    max-height: 90vh;
+    border-radius: var(--radius-lg);
+    overflow-y: auto;
+    position: relative;
+    z-index: 10;
+    box-shadow: var(--shadow-lg);
+    transform: scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-modal.open .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-bg-base);
+    color: var(--color-text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    z-index: 15;
+    transition: var(--transition-smooth);
+    border: 1px solid var(--color-border);
+}
+
+.modal-close:hover {
+    background-color: var(--color-primary);
+    color: white;
+    transform: rotate(90deg);
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+}
+
+.modal-image-area {
+    position: relative;
+    background-color: #f7f7f7;
+    height: 100%;
+    min-height: 350px;
+}
+
+.modal-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-badges {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-details-area {
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.modal-category {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--color-primary);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.modal-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: var(--color-text-main);
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+
+.modal-description {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    margin-bottom: 24px;
+}
+
+.price-container {
+    background-color: var(--color-primary-light);
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    margin-bottom: 24px;
+}
+
+.price-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-primary);
+    letter-spacing: 0.5px;
+}
+
+.price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin: 4px 0;
+}
+
+.price-currency {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--color-text-main);
+}
+
+.price-value {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--color-text-main);
+    letter-spacing: -0.5px;
+}
+
+.price-note {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+/* Opciones dentro del Modal */
+.option-group {
+    margin-bottom: 24px;
+}
+
+.option-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-main);
+    margin-bottom: 12px;
+}
+
+.option-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 8px;
+}
+
+.opt-btn {
+    border: 1px solid var(--color-border);
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background-color: var(--color-bg-card);
+    transition: var(--transition-smooth);
+}
+
+.opt-btn:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.opt-btn.selected {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* Selector de colores */
+.colors-swatches-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.color-swatch-wrapper {
+    position: relative;
+}
+
+.color-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.color-swatch-wrapper:hover .color-swatch {
+    transform: scale(1.15);
+}
+
+.color-swatch-wrapper.selected .color-swatch {
+    transform: scale(1.15);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-light);
+}
+
+.color-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    background-color: var(--color-text-main);
+    color: white;
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+    z-index: 10;
+}
+
+.color-swatch-wrapper:hover .color-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-10px);
+}
+
+/* Botón Checkout */
+.modal-actions {
+    margin-top: 32px;
+}
+
+.btn-whatsapp-checkout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--color-whatsapp);
+    color: white;
+    padding: 16px 24px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.25);
+    transition: var(--transition-smooth);
+    width: 100%;
+}
+
+.btn-whatsapp-checkout:hover {
+    background-color: var(--color-whatsapp-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+}
+
+.checkout-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+   FOOTER / PIE DE PÁGINA
+   ========================================================================== */
+.main-footer {
+    background-color: hsl(24, 15%, 10%);
+    color: hsl(24, 10%, 80%);
+    padding-top: 80px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 60px;
+}
+
+.footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid var(--color-primary);
+}
+
+.footer-about {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.social-links {
+    display: flex;
+    gap: 16px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.social-links a.social-fb:hover {
+    background-color: #1877F2;
+    transform: translateY(-3px);
+}
+
+.social-links a.social-ig:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    transform: translateY(-3px);
+}
+
+.social-links a.social-wa:hover {
+    background-color: var(--color-whatsapp);
+    transform: translateY(-3px);
+}
+
+.footer-links h3, .footer-contact h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: white;
+    margin-bottom: 24px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.footer-links h3::after, .footer-contact h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-primary);
+}
+
+.footer-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a {
+    font-size: 0.9rem;
+    color: hsl(24, 10%, 70%);
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+    padding-left: 4px;
+}
+
+.footer-contact ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-contact li {
+    display: flex;
+    gap: 12px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.footer-contact i {
+    color: var(--color-primary);
+    font-size: 1.1rem;
+    margin-top: 3px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 60px;
+}
+
+.footer-bottom p {
+    font-size: 0.8rem;
+    color: hsl(24, 10%, 50%);
+}
+
+/* Botones flotantes */
+.whatsapp-floating-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--color-whatsapp);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+    z-index: 999;
+    transition: var(--transition-smooth);
+}
+
+.whatsapp-floating-btn:hover {
+    background-color: var(--color-whatsapp-hover);
+    transform: scale(1.1) rotate(8deg);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+}
+
+.instagram-floating-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 8px 24px rgba(220, 39, 67, 0.25);
+    z-index: 999;
+    transition: var(--transition-smooth);
+}
+
+.instagram-floating-btn:hover {
+    transform: scale(1.1) rotate(-8deg);
+    box-shadow: 0 12px 30px rgba(220, 39, 67, 0.4);
+}
+
+/* Estilos específicos para enlaces de Instagram en el pie de página */
+.footer-instagram-link {
+    transition: var(--transition-smooth);
+}
+
+.footer-instagram-link:hover {
+    color: #e6683c !important;
+}
+
+.footer-contact li i.fa-instagram {
+    color: #e6683c;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (Responsividad)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .showroom-image-wrapper {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .modal-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-image-area {
+        height: 250px;
+        min-height: 250px;
+    }
+    
+    .modal-details-area {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        top: var(--header-height);
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - var(--header-height));
+        background-color: var(--color-bg-card);
+        z-index: 998;
+        transition: var(--transition-smooth);
+        border-top: 1px solid var(--color-border);
+        padding: 40px;
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .nav-menu.open {
+        left: 0;
+    }
+    
+    .nav-menu ul {
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+    }
+    
+    .nav-link {
+        font-size: 1.2rem;
+    }
+    
+    .mobile-menu-toggle {
+        display: block;
+    }
+    
+    .header-whatsapp-btn {
+        display: none; /* En header móvil ocultamos para dar aire */
+    }
+    
+    .hero-content {
+        align-items: center;
+        text-align: center;
+        padding: 100px 0;
+    }
+    
+    .hero-actions-group {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .hero-actions-group a {
+        width: 100%;
+    }
+    
+    .hero-badges {
+        justify-content: center;
+        gap: 16px;
+    }
+    
+    .experience-card {
+        right: 10px;
+        bottom: -10px;
+        padding: 12px;
+        width: 120px;
+    }
+    
+    .exp-number {
+        font-size: 1.8rem;
+    }
+}

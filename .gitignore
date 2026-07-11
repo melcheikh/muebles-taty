@@ -1,0 +1,8 @@
+# Privacidad y seguridad
+conversación.odt
+
+# Archivos temporales o de sistema
+.DS_Store
+.firecrawl/
+.system_generated/
+*.log
